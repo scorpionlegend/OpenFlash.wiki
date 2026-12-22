@@ -112,7 +112,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Add README and `.gitignore`
 - [x] Add CI (format, clippy, build, test) on Windows and Linux
 - [x] Publish the wiki structure and this roadmap
-- [ ] Define core runtime interface traits (host, renderer, audio output, clock, storage)
+- [x] Define core runtime interface traits (host, renderer, audio output, clock, storage)
 - [ ] Document interface contracts in rustdoc
 - [ ] Adopt and document the MSRV policy
 - [ ] Add dependency/license auditing to CI
