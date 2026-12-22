@@ -106,6 +106,46 @@ and wildcard bans, and crates.io-only sources.
 - Link the relevant roadmap checklist item or issue.
 - Do not mix unrelated refactors with behavior changes.
 
+## Versioning
+
+OpenFlash follows [Semantic Versioning 2.0.0](https://semver.org/). All crates
+share one version, declared once in `[workspace.package] version`, and are
+released together in lockstep.
+
+- Pre-1.0 (`0.y.z`): a minor bump (`0.y`) may contain breaking changes; a
+  patch bump (`0.y.z`) contains only fixes and backwards-compatible changes.
+- From 1.0 on: strict SemVer - major for breaking changes, minor for features,
+  patch for fixes.
+- Pre-releases use identifiers such as `0.2.0-alpha.1`, `-beta.1`, `-rc.1`.
+- The OpenFlash version is not a Flash Player version and says nothing about
+  Flash compatibility; that is tracked separately in the compatibility
+  matrix.
+- Path dependencies pin the same version
+  (`openflash-core = { version = "0.1.0", path = ... }`) and are bumped
+  together with the workspace version.
+- Every release is recorded in `CHANGELOG.md` (Keep a Changelog format).
+- Released versions are immutable: never re-tag or edit a published release;
+  publish a new patch instead.
+
+## Release process
+
+1. Make sure `main` is green in CI (format, clippy, tests, MSRV, cargo-deny).
+2. Update `CHANGELOG.md`: move `Unreleased` entries into a new version section
+   with the release date.
+3. Bump `[workspace.package] version` and the `[workspace.dependencies]` path
+   requirements, then run `cargo check` to refresh `Cargo.lock`.
+4. Update anything that reports status or versions (README, wiki).
+5. Commit the release preparation, open a pull request and merge it.
+6. Tag the merge commit and push the tag:
+   `git tag -a v0.2.0 -m "OpenFlash 0.2.0"` then `git push origin v0.2.0`.
+7. The Release workflow tests the tag and creates a **draft** GitHub Release
+   with the Windows x64 artifact.
+8. Review the generated notes against `CHANGELOG.md`, then publish the draft.
+
+No crate is published to crates.io as part of a release; the workspace crates
+ship as part of the runtime binary. If that changes, it gets its own
+documented process.
+
 ## Licensing
 
 OpenFlash is MIT-licensed. By contributing you agree that your contributions
