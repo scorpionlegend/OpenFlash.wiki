@@ -80,9 +80,9 @@ A good report contains:
 
 ## Current status
 
-CI is set up and green on the scaffold. There is no corpus, no golden testing
-and no compatibility matrix data yet, because no runtime feature exists to
-test.
+CI is set up and green on the scaffold. The SWF parser has unit, integration
+and mutation tests plus a `cargo-fuzz` harness, but there is still no
+real-world SWF corpus, golden-image testing or compatibility matrix data.
 
 ## Related pages
 

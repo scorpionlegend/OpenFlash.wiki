@@ -124,7 +124,7 @@ repository when a meaningful, tested subset is ready.
 
 ## Phase 2 - SWF Engine
 
-**Status:** Not started. See [[SWF Engine]].
+**Status:** In progress. See [[SWF Engine]].
 
 ### Objectives
 
@@ -176,16 +176,16 @@ repository when a meaningful, tested subset is ready.
 
 ### Checklist
 
-- [ ] Implement SWF header and stage metadata parsing
-- [ ] Implement zlib body decompression
-- [ ] Implement LZMA body decompression
-- [ ] Define the typed tag model
-- [ ] Parse definition tags (shapes, bitmaps, sounds, fonts, video)
-- [ ] Parse control tags (place/remove, show frame, labels)
-- [ ] Route action tags to the VM interface
-- [ ] Build the character dictionary and asset extraction
-- [ ] Add validation with offset-aware errors
-- [ ] Add fuzz targets
+- [x] Implement SWF header and stage metadata parsing
+- [x] Implement zlib body decompression
+- [x] Implement LZMA body decompression
+- [x] Define the typed tag model
+- [ ] Parse definition tags (shapes, bitmaps, sounds, fonts, video) - metadata is typed, complex records are still raw spans
+- [x] Parse control tags (place/remove, show frame, labels)
+- [ ] Route action tags to the VM interface - action tags are typed with bytecode spans, but no VM hand-off yet
+- [ ] Build the character dictionary and asset extraction - the dictionary exists, engine hand-off is pending
+- [x] Add validation with offset-aware errors
+- [x] Add fuzz targets
 - [ ] Assemble and document the SWF test corpus
 
 ---

@@ -23,7 +23,7 @@ No component is currently able to play Flash content.
 | Component | Crate | Responsibility | Documentation | Status |
 | --- | --- | --- | --- | --- |
 | Core interfaces | `openflash-core` | Errors, status, shared types, runtime traits | [[Architecture]] | **In progress** |
-| SWF engine | `openflash-swf` | SWF container, tags, assets, validation | [[SWF Engine]] | Planned |
+| SWF engine | `openflash-swf` | SWF container, tags, assets, validation | [[SWF Engine]] | **In progress** |
 | Graphics engine | `openflash-gfx` | Shapes, bitmaps, text, gradients, masks | [[Graphics Engine]] | Planned |
 | Timeline engine | `openflash-timeline` | Frames, clips, sprites, playback events | [[Timeline Engine]] | Planned |
 | AVM1 | `openflash-avm1` | ActionScript 1/2 execution | [[ActionScript Virtual Machines]] | Planned |
@@ -39,8 +39,9 @@ No component is currently able to play Flash content.
 - The Cargo workspace with all eleven crates, building on Windows and Linux.
 - `openflash-core`: error type, component status type, version constants.
 - `openflash-gfx`: basic `Color` and `Rect` types.
-- `openflash-swf`: header types and a parser entry point that reports
-  "not implemented".
+- `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
+  decompression with resource limits, typed tags, nested sprites and the
+  character dictionary. Deeper tag records are still being implemented.
 - `openflash-timeline`: a validated `FrameRate` type.
 - `openflash-runtime`: a `run()` entry point that reports "not implemented".
 - CI running format, clippy, build and tests.

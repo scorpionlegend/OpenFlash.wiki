@@ -15,75 +15,113 @@ frames, run ActionScript).
 The SWF engine's job is to read that container **safely and completely** and
 hand structured data to the timeline, graphics, audio, video and VM engines.
 
-## Planned responsibilities
+## Current status
+
+**In progress.** The container layer is implemented: `FWS`, `CWS` and `ZWS`
+files are decompressed with explicit limits, the stage header is parsed, and
+the tag stream is walked into typed tags. The character dictionary and
+span-based asset extraction exist.
+
+Deeper per-tag decoding (shape records, fonts, text, buttons) and a corpus of
+real-world SWFs are still pending. The crate's
+`openflash_core::ComponentStatus` is `InProgress`; it should only become
+`Experimental` once real content has been validated.
+
+Legend: ✅ done · 🟡 partial · ⬜ not done
+
+## Responsibilities and status
 
 ### File header
 
-- Detect the signature: `FWS` (uncompressed), `CWS` (zlib), `ZWS` (LZMA).
-- Read the format version and declared file length.
-- Parse the stage rectangle (twips), frame rate and frame count.
-- Handle SWF versions from the earliest legacy content through the versions
-  used by the target applications.
+- ✅ Detect the signature: `FWS` (uncompressed), `CWS` (zlib), `ZWS` (LZMA).
+- ✅ Read the format version and declared file length.
+- ✅ Parse the stage rectangle (twips), frame rate (8.8 fixed point) and frame
+  count.
+- ✅ Handle SWF versions from the earliest legacy content through the versions
+  used by the target applications. Any nonzero version is accepted; tests
+  cover versions 1 through 255, and unknown tags are preserved rather than
+  rejected.
 
 ### Decompression
 
-- zlib streams for `CWS`.
-- LZMA bodies for `ZWS`.
-- Enforce a maximum decompressed size to prevent decompression bombs.
+- ✅ zlib streams for `CWS`.
+- ✅ LZMA bodies for `ZWS`.
+- ✅ Enforce a maximum decompressed size to prevent decompression bombs
+  (256 MiB by default, configurable through `SwfLimits`).
 
 ### Tag parsing
 
-- Definition tags: shapes, bitmaps, sounds, fonts, text, sprites, movie
-  clips, video streams, binary data.
-- Control tags: place/remove objects, show frame, background color, frame
-  labels, sound stream blocks.
-- Action tags: `DoAction`, `DoInitAction`, `DoABC`, `SymbolClass` and related
-  tags routed to the correct VM.
-- Unknown tags: preserved or skipped according to the SWF specification,
-  never treated as fatal by default.
+- 🟡 Definition tags: shapes, bitmaps, sounds, fonts, text, sprites, movie
+  clips, video streams, binary data. Character IDs, bounds and sound/video
+  metadata are typed; complex records keep their payload available as spans.
+- ✅ Control tags: `PlaceObject`, `PlaceObject2`, `PlaceObject3`,
+  `RemoveObject`, `RemoveObject2`, show frame, background color and frame
+  labels.
+- 🟡 Action tags: `DoAction`, `DoInitAction`, `DoABC`, `DoABC2`,
+  `SymbolClass` and `ExportAssets` are typed and expose bytecode spans. The
+  hand-off to `openflash-avm1`/`openflash-avm2` is not wired yet.
+- ✅ Unknown tags: preserved in full, skipped according to the SWF
+  specification and never treated as fatal by default.
 
 ### Asset extraction
 
-- Build a dictionary keyed by character ID.
-- Expose embedded assets to the engine that consumes them (bitmap data to
-  graphics, sound data to audio, bytecode to the VMs).
+- ✅ Build a dictionary keyed by character ID, including definitions nested
+  inside sprites.
+- 🟡 Expose embedded assets to the engine that consumes them: payloads are
+  available zero-copy as spans with typed metadata. The graphics, audio,
+  video and VM engines do not consume them yet.
 
 ### Validation
 
-- Section and tag lengths must be consistent.
-- No out-of-bounds reads, no unbounded allocations.
-- Errors carry the byte offset and a description of what failed.
-- Corrupt files fail cleanly; they never panic.
+- ✅ Section and tag lengths must be consistent.
+- ✅ No out-of-bounds reads, no unbounded allocations.
+- ✅ Errors carry the byte offset and a description of what failed.
+- ✅ Corrupt files fail cleanly; they never panic.
+
+## What is not implemented yet
+
+- Shape record decoding (fills, lines, curves) and bitmap decoding.
+- Font glyph tables and text records.
+- Button records and button sounds.
+- `SoundStreamHead`/`SoundStreamBlock` and `StartSound` sound info.
+- `VideoFrame` payloads and video codec data.
+- `ImportAssets`, debugger, protection and telemetry tags (preserved as
+  unknown tags).
+- A corpus of real SWFs and compatibility runs against it.
+- Wiring parsed output into the timeline, graphics, audio, video and VM
+  crates.
 
 ## Technical direction
 
-- A bounded `Reader` over the decompressed byte stream, shared by all parsers.
-- Zero-copy slices for asset payloads where ownership allows it.
-- A typed `Tag` representation rather than stringly-typed parsing.
-- Fuzzing (`cargo-fuzz`) with a corpus of real and mutated SWFs as soon as
-  parsing exists.
-- Explicit resource limits: maximum decompressed size, maximum tag count,
+- ✅ A bounded `Reader` over the decompressed byte stream, shared by all
+  parsers (byte and MSB-first bit reads, absolute offsets).
+- ✅ Zero-copy slices for asset payloads where ownership allows it:
+  uncompressed input is borrowed, compressed input is decompressed once, and
+  tags refer to payloads by span.
+- ✅ A typed `Tag` representation rather than stringly-typed parsing.
+- 🟡 Fuzzing (`cargo-fuzz`): the target exists at
+  `crates/openflash-swf/fuzz/fuzz_targets/parse.rs`; a corpus of real and
+  mutated SWFs still needs to be assembled.
+- ✅ Explicit resource limits: maximum decompressed size, maximum tag count,
   maximum nesting depth.
 
-## Current status
+## Testing
 
-**Planned.** The crate currently defines SWF signature and header types, and
-`parse_header` returns `NotYetImplemented`. Nothing can parse an SWF file
-yet.
-
-## Testing requirements
-
-- Unit tests for header variants and malformed headers.
-- Fixture tests for individual tags and compression formats.
-- A corpus of real SWFs covering multiple versions.
-- Fuzz targets that must never panic.
-- Round-trip style checks where meaningful (parse → inspect expected fields).
+- ✅ Unit tests for header variants and malformed headers.
+- ✅ Fixture tests for individual tags and compression formats.
+- ⬜ A corpus of real SWFs covering multiple versions.
+- ✅ Fuzz targets that must never panic (the harness exists; it has not yet
+  been run against a real corpus).
+- ✅ Round-trip style checks where meaningful (parse → inspect expected
+  fields), plus a mutation/truncation sweep that must never panic.
 
 ## Dependencies
 
-- `openflash-core` for error types.
-- Supporting compression crates (zlib/LZMA) are permitted when implemented.
-- The timeline, graphics, audio, video and VM engines consume its output.
+- ✅ `openflash-core` for error types.
+- ✅ Supporting compression crates: `flate2` for zlib and `lzma-rs` for raw
+  LZMA.
+- 🟡 The timeline, graphics, audio, video and VM engines consume its output
+  (the interface is not wired yet).
 
 ## Related pages
 
