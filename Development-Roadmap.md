@@ -113,7 +113,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Add CI (format, clippy, build, test) on Windows and Linux
 - [x] Publish the wiki structure and this roadmap
 - [x] Define core runtime interface traits (host, renderer, audio output, clock, storage)
-- [ ] Document interface contracts in rustdoc
+- [x] Document interface contracts in rustdoc
 - [ ] Adopt and document the MSRV policy
 - [ ] Add dependency/license auditing to CI
 - [ ] Add issue and pull request templates
