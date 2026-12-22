@@ -84,6 +84,20 @@ and wildcard bans, and crates.io-only sources.
   need golden images.
 - CI must be green before merging.
 
+## Performance and benchmarks
+
+- Performance changes need numbers: run or add a benchmark before optimizing.
+- Benchmarks live in each crate's `benches/` directory and use `criterion`
+  (`cargo bench -p <crate>`).
+- CI compiles benchmarks (`cargo bench --no-run`) but does not run them;
+  results are compared locally against criterion baselines.
+- A benchmark must measure a real path (a parser, a VM opcode, a rasterizer
+  primitive, a per-frame operation) with representative inputs, plus
+  pathological inputs for parsers.
+- Record before/after numbers in the pull request when a change claims to
+  affect performance.
+- Never present a performance claim without a measurement.
+
 ## Documentation and honesty
 
 - The wiki is the design source of truth; rustdoc is the code source of

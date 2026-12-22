@@ -56,16 +56,18 @@ Ubuntu for every push and pull request:
 - `cargo build --workspace`
 - `cargo test --workspace`
 
-Two further jobs enforce project policy:
+Three further jobs enforce project policy:
 
 - **MSRV** - builds with the declared minimum Rust version (see
   [[Development Guidelines]] for the MSRV policy).
 - **Dependency and license audit** - `cargo deny check` against the RustSec
   advisory database, the license allowlist, duplicate/wildcard bans and
   trusted sources, configured in `deny.toml`.
+- **Benchmark compilation** - `cargo bench --no-run` keeps the criterion
+  harness building; benchmark results are compared locally.
 
-Planned additions: fuzzing jobs, benchmark tracking, golden-image comparisons
-and compatibility corpus runs.
+Planned additions: fuzzing jobs, benchmark result tracking, golden-image
+comparisons and compatibility corpus runs.
 
 ## Reporting compatibility bugs
 

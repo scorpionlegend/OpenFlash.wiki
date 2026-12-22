@@ -118,7 +118,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Add dependency/license auditing to CI
 - [x] Add issue and pull request templates
 - [x] Establish the versioning and release process
-- [ ] Establish a benchmark harness
+- [x] Establish a benchmark harness
 
 ---
 
