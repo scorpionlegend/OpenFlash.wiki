@@ -8,8 +8,32 @@ secure, portable and honest.
 ## Toolchain
 
 - Stable Rust, edition 2024. The minimum supported Rust version is declared in
-  the workspace `Cargo.toml`.
+  the workspace `Cargo.toml`; see the [MSRV policy](#msrv-policy) below.
 - `rustfmt` and `clippy` are required; CI enforces both.
+
+## MSRV policy
+
+OpenFlash declares a Minimum Supported Rust Version (MSRV) in the workspace
+`Cargo.toml` (`[workspace.package] rust-version`), and every crate inherits it.
+The current MSRV is **1.85**, the first Rust release with edition 2024 support.
+
+Rules:
+
+- The MSRV is an intentional floor: the code must build with it. A dedicated
+  CI job runs `cargo check --workspace --all-targets` with the exact MSRV
+  toolchain.
+- `rust-toolchain.toml` pins the **development** toolchain to stable. It does
+  not define the MSRV; the CI job overrides it with `cargo +<version>`.
+- Raising the MSRV requires a concrete reason: a language feature, a crate
+  edition, or a dependency that needs it. It happens deliberately in a
+  dedicated commit that updates `Cargo.toml`, the CI job, the README and this
+  page.
+- The MSRV is never raised routinely just because a new stable release exists.
+- New dependencies must build with the MSRV. Prefer versions that declare a
+  compatible `rust-version`; a dependency that forces a bump is a reason to
+  discuss the bump first.
+- MSRV regressions are bugs: fix the code or revert the change, never silently
+  raise the floor.
 
 ## Style
 

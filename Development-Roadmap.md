@@ -114,7 +114,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Publish the wiki structure and this roadmap
 - [x] Define core runtime interface traits (host, renderer, audio output, clock, storage)
 - [x] Document interface contracts in rustdoc
-- [ ] Adopt and document the MSRV policy
+- [x] Adopt and document the MSRV policy
 - [ ] Add dependency/license auditing to CI
 - [ ] Add issue and pull request templates
 - [ ] Establish the versioning and release process
