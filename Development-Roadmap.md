@@ -116,7 +116,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Document interface contracts in rustdoc
 - [x] Adopt and document the MSRV policy
 - [x] Add dependency/license auditing to CI
-- [ ] Add issue and pull request templates
+- [x] Add issue and pull request templates
 - [ ] Establish the versioning and release process
 - [ ] Establish a benchmark harness
 

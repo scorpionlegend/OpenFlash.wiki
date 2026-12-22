@@ -102,7 +102,7 @@ and wildcard bans, and crates.io-only sources.
 ## Commits and pull requests
 
 - Keep commits focused and messages imperative ("Add SWF header parser").
-- Describe what changed, why, and how it was tested.
+- Fill in the pull request template: what changed, why, and how it was tested.
 - Link the relevant roadmap checklist item or issue.
 - Do not mix unrelated refactors with behavior changes.
 
