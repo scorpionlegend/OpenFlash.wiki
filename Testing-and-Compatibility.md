@@ -56,8 +56,16 @@ Ubuntu for every push and pull request:
 - `cargo build --workspace`
 - `cargo test --workspace`
 
-Planned additions: fuzzing jobs, benchmark tracking, 32-bit Windows builds,
-golden-image comparisons and compatibility corpus runs.
+Two further jobs enforce project policy:
+
+- **MSRV** - builds with the declared minimum Rust version (see
+  [[Development Guidelines]] for the MSRV policy).
+- **Dependency and license audit** - `cargo deny check` against the RustSec
+  advisory database, the license allowlist, duplicate/wildcard bans and
+  trusted sources, configured in `deny.toml`.
+
+Planned additions: fuzzing jobs, benchmark tracking, golden-image comparisons
+and compatibility corpus runs.
 
 ## Reporting compatibility bugs
 

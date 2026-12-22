@@ -115,7 +115,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Define core runtime interface traits (host, renderer, audio output, clock, storage)
 - [x] Document interface contracts in rustdoc
 - [x] Adopt and document the MSRV policy
-- [ ] Add dependency/license auditing to CI
+- [x] Add dependency/license auditing to CI
 - [ ] Add issue and pull request templates
 - [ ] Establish the versioning and release process
 - [ ] Establish a benchmark harness

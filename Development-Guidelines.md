@@ -72,6 +72,10 @@ not another Flash runtime. Before adding one:
 3. Document why it is needed in the pull request.
 4. Prefer the standard library first.
 
+CI enforces this with `cargo deny check` (configuration in `deny.toml`):
+RustSec advisories, an MIT-compatible license allowlist, duplicate-version
+and wildcard bans, and crates.io-only sources.
+
 ## Testing
 
 - Every change includes tests, or explains why it cannot.
