@@ -246,7 +246,7 @@ repository when a meaningful, tested subset is ready.
 
 ### Checklist
 
-- [ ] Implement shape record decoding and path building
+- [x] Implement shape record decoding and path building
 - [ ] Implement solid fills and strokes
 - [ ] Implement linear, radial and focal gradients
 - [ ] Implement bitmap fills and bitmap drawing
