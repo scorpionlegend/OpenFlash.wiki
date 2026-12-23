@@ -58,7 +58,9 @@ Frame output → host window / test snapshot
 **Planned.** The crate contains `Color` and `Rect` types plus an
 asset-ingestion boundary (`assets::GraphicsAssets`) that collects SWF shape,
 text and bitmap definitions with typed metadata and zero-copy payload views.
-Nothing is rasterized yet.
+Lossless bitmaps (formats 3, 4 and 5, with or without alpha) are decoded into
+RGBA through `assets::decode_bitmap`. Shape tessellation and rasterization are
+not implemented yet.
 
 ## Testing requirements
 
