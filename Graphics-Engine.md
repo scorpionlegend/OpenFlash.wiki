@@ -62,8 +62,8 @@ Lossless bitmaps (formats 3, 4 and 5, with or without alpha) are decoded into
 RGBA through `assets::decode_bitmap`, `shape::Shape::parse` turns
 `DefineShape`/`2`/`3`/`4` records into fill/line styles and line/quadratic path
 segments (bounded by an edge limit), and `render::Canvas` rasterizes solid
-fills and strokes with even-odd or non-zero winding. There is no
-anti-aliasing, and gradient/bitmap fills are skipped until shaders exist.
+fills and strokes with even-odd or non-zero winding and coverage-based
+anti-aliasing. Gradient/bitmap fills are skipped until shaders exist.
 
 ## Testing requirements
 
