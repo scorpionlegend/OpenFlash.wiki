@@ -70,7 +70,10 @@ broad compatibility.
 
 **Planned.** Both crates exist as stubs: `openflash-avm1` exports
 `AVM_VERSION = 1`, `openflash-avm2` exports `AVM_VERSION = 2`, and both
-report `Planned`. No interpreter exists.
+report `Planned`. Both implement `openflash_core::ScriptRunner` with explicit
+`NotYetImplemented` errors, and `openflash-runtime::ScriptRouter` routes SWF
+scripts and symbol/export registrations to the matching VM. No interpreter
+exists.
 
 ## Testing requirements
 

@@ -43,7 +43,8 @@ No component is currently able to play Flash content.
   decompression with resource limits, typed tags, nested sprites and the
   character dictionary. Deeper tag records are still being implemented.
 - `openflash-timeline`: a validated `FrameRate` type.
-- `openflash-runtime`: a `run()` entry point that reports "not implemented".
+- `openflash-runtime`: a `run()` entry point that reports "not implemented",
+  plus a `ScriptRouter` that routes SWF scripts to the AVM1/AVM2 stubs.
 - CI running format, clippy, build and tests.
 
 Everything else is a stub with documentation.

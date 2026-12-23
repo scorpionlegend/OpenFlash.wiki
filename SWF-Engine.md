@@ -60,8 +60,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
 - ✅ Action tags: `DoAction`, `DoInitAction`, `DoABC`, `DoABC2`,
   `SymbolClass` and `ExportAssets` are typed and expose bytecode spans.
   `Movie::run_actions` dispatches them through
-  `openflash_core::ScriptRunner`; the AVM crates implement that interface
-  when they gain execution.
+  `openflash_core::ScriptRunner`; the AVM crates implement that interface as
+  explicit `NotYetImplemented` stubs until interpreters exist, and the
+  runtime's `ScriptRouter` selects the matching VM.
 - ✅ Unknown tags: preserved in full, skipped according to the SWF
   specification and never treated as fatal by default.
 
@@ -73,8 +74,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   available zero-copy as spans with typed metadata (`Character::payload`,
   `Movie::tag_payload`, `Movie::character_payload`), and script/symbol assets
   are dispatched through `ScriptRunner`.
-- ⬜ Consume the assets in the graphics, audio, video and VM engines - those
-  engines are still stubs.
+- 🟡 Consume the assets in the graphics, audio, video and VM engines:
+  scripts and symbols are routed to the AVM1/AVM2 stubs through
+  `ScriptRouter`; the graphics, audio and video engines are still stubs.
 
 ### Validation
 
