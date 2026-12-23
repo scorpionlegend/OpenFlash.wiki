@@ -449,8 +449,8 @@ repository when a meaningful, tested subset is ready.
 
 ### Checklist
 
-- [ ] Define the audio output abstraction and null backend
-- [ ] Implement the mixer and resampler
+- [x] Define the audio output abstraction and null backend
+- [x] Implement the mixer and resampler
 - [x] Implement MP3 decoding
 - [x] Implement ADPCM decoding
 - [ ] Implement Nellymoser/Speex decoding as needed

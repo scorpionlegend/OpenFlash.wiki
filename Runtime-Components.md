@@ -43,7 +43,7 @@ No component is currently able to play Flash content.
   rasterizer for anti-aliased solid fills/strokes, linear/radial gradient
   fills and bitmap fills.
 - `openflash-audio`: SWF sound asset ingestion, uncompressed PCM, ADPCM and
-  MP3 decoding.
+  MP3 decoding, a stereo mixer with resampling and a silent output backend.
 - `openflash-video`: SWF video stream and frame ingestion.
 - `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
   decompression with resource limits, typed tags, nested sprites and the

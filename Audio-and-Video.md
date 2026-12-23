@@ -49,8 +49,10 @@ multimedia decoding, playback and synchronization.
 have asset-ingestion boundaries (`assets::AudioAssets`, `assets::VideoAssets`)
 that collect SWF sound samples and video streams/frames with typed metadata and
 zero-copy payload views. The audio engine decodes uncompressed PCM, ADPCM and
-MP3 (`assets::decode_pcm`, `assets::decode_adpcm`, `assets::decode_mp3`);
-Nellymoser, AAC and Speex are not integrated and nothing can be played yet.
+MP3 (`assets::decode_pcm`, `assets::decode_adpcm`, `assets::decode_mp3`), mixes
+voices with linear resampling (`mixer::Mixer`) and provides a silent backend
+(`output::NullAudioOutput`); Nellymoser, AAC and Speex are not integrated and no
+platform audio backend exists yet.
 
 ## Testing requirements
 
