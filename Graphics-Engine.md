@@ -63,7 +63,8 @@ RGBA through `assets::decode_bitmap`, `shape::Shape::parse` turns
 `DefineShape`/`2`/`3`/`4` records into fill/line styles and line/quadratic path
 segments (bounded by an edge limit), and `render::Canvas` rasterizes solid
 fills and strokes with even-odd or non-zero winding and coverage-based
-anti-aliasing. Gradient/bitmap fills are skipped until shaders exist.
+anti-aliasing. Linear and radial gradient fills are shaded per pixel; bitmap
+fills and the focal-gradient offset are not implemented yet.
 
 ## Testing requirements
 
