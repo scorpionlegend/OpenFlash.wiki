@@ -180,7 +180,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Implement zlib body decompression
 - [x] Implement LZMA body decompression
 - [x] Define the typed tag model
-- [ ] Parse definition tags (shapes, bitmaps, sounds, fonts, video) - metadata is typed, complex records are still raw spans
+- [x] Parse definition tags (shapes, bitmaps, sounds, fonts, video) - typed metadata, with complex records kept as spans
 - [x] Parse control tags (place/remove, show frame, labels)
 - [ ] Route action tags to the VM interface - action tags are typed with bytecode spans, but no VM hand-off yet
 - [ ] Build the character dictionary and asset extraction - the dictionary exists, engine hand-off is pending

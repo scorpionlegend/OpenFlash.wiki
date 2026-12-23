@@ -51,7 +51,7 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
 
 ### Tag parsing
 
-- 🟡 Definition tags: shapes, bitmaps, sounds, fonts, text, sprites, movie
+- ✅ Definition tags: shapes, bitmaps, sounds, fonts, text, sprites, movie
   clips, video streams, binary data. Character IDs, bounds and sound/video
   metadata are typed; complex records keep their payload available as spans.
 - ✅ Control tags: `PlaceObject`, `PlaceObject2`, `PlaceObject3`,
