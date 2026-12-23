@@ -79,9 +79,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   `ScriptRouter`; the graphics engine decodes lossless RGBA bitmaps, parses
   shape records into styles and paths, and rasterizes anti-aliased solid fills
   and strokes with linear/radial/focal gradient shading and bitmap fills; the
-  audio engine decodes uncompressed PCM and ADPCM; the video engine ingests
-  streams and frames. MP3/Nellymoser audio, video decoding and playback are
-  not implemented yet.
+  audio engine decodes uncompressed PCM, ADPCM and MP3; the video engine
+  ingests streams and frames. Nellymoser/AAC/Speex audio, video decoding and
+  playback are not implemented yet.
 
 ### Validation
 

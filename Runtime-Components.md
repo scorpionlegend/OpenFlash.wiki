@@ -42,8 +42,8 @@ No component is currently able to play Flash content.
   ingestion, lossless bitmap decoding, shape-record path parsing and a software
   rasterizer for anti-aliased solid fills/strokes, linear/radial gradient
   fills and bitmap fills.
-- `openflash-audio`: SWF sound asset ingestion, uncompressed PCM and ADPCM
-  decoding.
+- `openflash-audio`: SWF sound asset ingestion, uncompressed PCM, ADPCM and
+  MP3 decoding.
 - `openflash-video`: SWF video stream and frame ingestion.
 - `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
   decompression with resource limits, typed tags, nested sprites and the
