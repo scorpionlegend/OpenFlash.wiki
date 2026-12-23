@@ -76,7 +76,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   are dispatched through `ScriptRunner`.
 - 🟡 Consume the assets in the graphics, audio, video and VM engines:
   scripts and symbols are routed to the AVM1/AVM2 stubs through
-  `ScriptRouter`; the graphics, audio and video engines are still stubs.
+  `ScriptRouter`; the graphics, audio and video engines ingest their assets
+  into typed asset sets, but rendering, decoding and playback are not
+  implemented yet.
 
 ### Validation
 

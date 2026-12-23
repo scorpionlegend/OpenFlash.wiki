@@ -38,7 +38,10 @@ No component is currently able to play Flash content.
 
 - The Cargo workspace with all eleven crates, building on Windows and Linux.
 - `openflash-core`: error type, component status type, version constants.
-- `openflash-gfx`: basic `Color` and `Rect` types.
+- `openflash-gfx`: basic `Color` and `Rect` types, plus SWF shape/bitmap
+  asset ingestion.
+- `openflash-audio`: SWF sound asset ingestion.
+- `openflash-video`: SWF video stream and frame ingestion.
 - `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
   decompression with resource limits, typed tags, nested sprites and the
   character dictionary. Deeper tag records are still being implemented.

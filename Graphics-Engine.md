@@ -55,7 +55,9 @@ Frame output → host window / test snapshot
 
 ## Current status
 
-**Planned.** The crate currently contains only `Color` and `Rect` types.
+**Planned.** The crate contains `Color` and `Rect` types plus an
+asset-ingestion boundary (`assets::GraphicsAssets`) that collects SWF shape,
+text and bitmap definitions with typed metadata and zero-copy payload views.
 Nothing is rasterized yet.
 
 ## Testing requirements

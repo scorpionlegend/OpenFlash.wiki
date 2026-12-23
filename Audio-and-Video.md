@@ -45,8 +45,11 @@ multimedia decoding, playback and synchronization.
 
 ## Current status
 
-**Planned.** Both crates are documentation stubs reporting `Planned`.
-No codec is integrated and no sound or video can be played.
+**Planned.** Both crates are documentation stubs reporting `Planned`. They now
+have asset-ingestion boundaries (`assets::AudioAssets`, `assets::VideoAssets`)
+that collect SWF sound samples and video streams/frames with typed metadata and
+zero-copy payload views. No codec is integrated and no sound or video can be
+played.
 
 ## Testing requirements
 
