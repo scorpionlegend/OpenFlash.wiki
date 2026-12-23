@@ -40,8 +40,8 @@ No component is currently able to play Flash content.
 - `openflash-core`: error type, component status type, version constants.
 - `openflash-gfx`: basic `Color` and `Rect` types, SWF shape/bitmap asset
   ingestion, lossless bitmap decoding, shape-record path parsing and a software
-  rasterizer for anti-aliased solid fills/strokes and linear/radial gradient
-  fills.
+  rasterizer for anti-aliased solid fills/strokes, linear/radial gradient
+  fills and bitmap fills.
 - `openflash-audio`: SWF sound asset ingestion and uncompressed PCM decoding.
 - `openflash-video`: SWF video stream and frame ingestion.
 - `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
