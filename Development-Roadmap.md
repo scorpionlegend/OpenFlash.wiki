@@ -579,7 +579,7 @@ repository when a meaningful, tested subset is ready.
 
 ### Checklist
 
-- [ ] Implement the FLV demuxer
+- [x] Implement the FLV demuxer
 - [ ] Define the video decoder abstraction
 - [ ] Integrate codec backends
 - [ ] Implement YUV-to-RGB and scaling

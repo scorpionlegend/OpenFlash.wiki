@@ -80,9 +80,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   shape records into styles and paths, and rasterizes anti-aliased solid fills
   and strokes with linear/radial/focal gradient shading and bitmap fills; the
   audio engine decodes uncompressed PCM, ADPCM and MP3 and can mix decoded
-  sounds into an `AudioOutput`; the video engine ingests streams and frames.
-  Nellymoser/AAC/Speex audio, video decoding and platform playback backends
-  are not implemented yet.
+  sounds into an `AudioOutput`; the video engine ingests SWF streams/frames and
+  demuxes FLV. Nellymoser/AAC/Speex audio, video codec decoding and platform
+  playback backends are not implemented yet.
 
 ### Validation
 

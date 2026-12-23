@@ -44,7 +44,7 @@ No component is currently able to play Flash content.
   fills and bitmap fills.
 - `openflash-audio`: SWF sound asset ingestion, uncompressed PCM, ADPCM and
   MP3 decoding, a stereo mixer with resampling and a silent output backend.
-- `openflash-video`: SWF video stream and frame ingestion.
+- `openflash-video`: SWF video stream and frame ingestion, plus FLV demuxing.
 - `openflash-swf`: SWF container parsing - header, `FWS`/`CWS`/`ZWS`
   decompression with resource limits, typed tags, nested sprites and the
   character dictionary. Deeper tag records are still being implemented.
