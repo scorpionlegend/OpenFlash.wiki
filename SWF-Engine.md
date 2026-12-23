@@ -78,10 +78,10 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   scripts and symbols are routed to the AVM1/AVM2 stubs through
   `ScriptRouter`; the graphics engine decodes lossless RGBA bitmaps, parses
   shape records into styles and paths, and rasterizes anti-aliased solid fills
-  and strokes with linear/radial gradient shading and bitmap fills; the audio
-  engine decodes uncompressed PCM; the video engine ingests streams and
-  frames. The focal-gradient offset, compressed audio, video decoding and
-  playback are not implemented yet.
+  and strokes with linear/radial/focal gradient shading and bitmap fills; the
+  audio engine decodes uncompressed PCM; the video engine ingests streams and
+  frames. Compressed audio, video decoding and playback are not implemented
+  yet.
 
 ### Validation
 

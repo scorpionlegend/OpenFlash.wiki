@@ -248,7 +248,7 @@ repository when a meaningful, tested subset is ready.
 
 - [x] Implement shape record decoding and path building
 - [x] Implement solid fills and strokes
-- [ ] Implement linear, radial and focal gradients
+- [x] Implement linear, radial and focal gradients
 - [ ] Implement bitmap fills and bitmap drawing
 - [ ] Implement color transforms and alpha compositing
 - [ ] Implement matrix transformations
