@@ -183,7 +183,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Parse definition tags (shapes, bitmaps, sounds, fonts, video) - typed metadata, with complex records kept as spans
 - [x] Parse control tags (place/remove, show frame, labels)
 - [x] Route action tags to the VM interface - action tags dispatch through `openflash_core::ScriptRunner`; AVM implementations come in later phases
-- [ ] Build the character dictionary and asset extraction - the dictionary exists, engine hand-off is pending
+- [x] Build the character dictionary and asset extraction - dictionary by character ID, zero-copy payload spans and typed metadata
 - [x] Add validation with offset-aware errors
 - [x] Add fuzz targets
 - [ ] Assemble and document the SWF test corpus

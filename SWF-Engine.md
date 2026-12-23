@@ -69,9 +69,12 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
 
 - ✅ Build a dictionary keyed by character ID, including definitions nested
   inside sprites.
-- 🟡 Expose embedded assets to the engine that consumes them: payloads are
-  available zero-copy as spans with typed metadata. The graphics, audio,
-  video and VM engines do not consume them yet.
+- ✅ Expose embedded assets to the engines that consume them: payloads are
+  available zero-copy as spans with typed metadata (`Character::payload`,
+  `Movie::tag_payload`, `Movie::character_payload`), and script/symbol assets
+  are dispatched through `ScriptRunner`.
+- ⬜ Consume the assets in the graphics, audio, video and VM engines - those
+  engines are still stubs.
 
 ### Validation
 
