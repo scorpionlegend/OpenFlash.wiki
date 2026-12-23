@@ -48,9 +48,9 @@ multimedia decoding, playback and synchronization.
 **Planned.** Both crates are documentation stubs reporting `Planned`. They now
 have asset-ingestion boundaries (`assets::AudioAssets`, `assets::VideoAssets`)
 that collect SWF sound samples and video streams/frames with typed metadata and
-zero-copy payload views. The audio engine decodes uncompressed PCM
-(`assets::decode_pcm`); compressed codecs and video decoding are not integrated
-and nothing can be played yet.
+zero-copy payload views. The audio engine decodes uncompressed PCM and ADPCM
+(`assets::decode_pcm`, `assets::decode_adpcm`); MP3, Nellymoser, AAC and Speex
+are not integrated and nothing can be played yet.
 
 ## Testing requirements
 

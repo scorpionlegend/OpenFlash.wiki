@@ -452,7 +452,7 @@ repository when a meaningful, tested subset is ready.
 - [ ] Define the audio output abstraction and null backend
 - [ ] Implement the mixer and resampler
 - [ ] Implement MP3 decoding
-- [ ] Implement ADPCM decoding
+- [x] Implement ADPCM decoding
 - [ ] Implement Nellymoser/Speex decoding as needed
 - [ ] Implement event sound playback and envelopes
 - [ ] Implement streaming sound synchronization
