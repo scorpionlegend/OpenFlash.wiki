@@ -76,10 +76,11 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
   are dispatched through `ScriptRunner`.
 - 🟡 Consume the assets in the graphics, audio, video and VM engines:
   scripts and symbols are routed to the AVM1/AVM2 stubs through
-  `ScriptRouter`; the graphics engine decodes lossless RGBA bitmaps and parses
-  shape records into styles and paths; the audio engine decodes uncompressed
-  PCM; the video engine ingests streams and frames. Tessellation, compressed
-  audio, video decoding and playback are not implemented yet.
+  `ScriptRouter`; the graphics engine decodes lossless RGBA bitmaps, parses
+  shape records into styles and paths, and rasterizes solid fills and strokes;
+  the audio engine decodes uncompressed PCM; the video engine ingests streams
+  and frames. Anti-aliasing, gradients, compressed audio, video decoding and
+  playback are not implemented yet.
 
 ### Validation
 
