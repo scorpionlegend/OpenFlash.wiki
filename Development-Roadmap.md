@@ -328,7 +328,7 @@ repository when a meaningful, tested subset is ready.
 
 ## Phase 5 - ActionScript 1 and 2
 
-**Status:** Not started. See [[ActionScript Virtual Machines]].
+**Status:** In progress. See [[ActionScript Virtual Machines]].
 
 ### Objectives
 
@@ -384,8 +384,8 @@ repository when a meaningful, tested subset is ready.
 
 ### Checklist
 
-- [ ] Define AVM1 values and object representation
-- [ ] Implement the bytecode reader and interpreter loop
+- [x] Define AVM1 values and object representation
+- [ ] Implement the bytecode reader and interpreter loop - action decoding and the computational subset are done; timeline, function and object actions are pending
 - [ ] Implement variables, scopes and the global object
 - [ ] Implement functions, calls and events
 - [ ] Implement prototype-based inheritance

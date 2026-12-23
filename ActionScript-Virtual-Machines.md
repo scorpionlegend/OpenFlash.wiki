@@ -68,12 +68,12 @@ broad compatibility.
 
 ## Current status
 
-**Planned.** Both crates exist as stubs: `openflash-avm1` exports
-`AVM_VERSION = 1`, `openflash-avm2` exports `AVM_VERSION = 2`, and both
-report `Planned`. Both implement `openflash_core::ScriptRunner` with explicit
-`NotYetImplemented` errors, and `openflash-runtime::ScriptRouter` routes SWF
-scripts and symbol/export registrations to the matching VM. No interpreter
-exists.
+**In progress for AVM1; planned for AVM2.** `openflash-avm1` decodes AVM1
+action records and runs a bounded interpreter for the computational subset
+(stack operations, arithmetic, comparisons, variables, registers, branching
+and array/object construction). Timeline, display-list, function and
+runtime-API actions report `Unsupported`. `openflash-avm2` is still a stub
+exporting `AVM_VERSION = 2` and reporting `Planned`; no ABC interpreter exists.
 
 ## Testing requirements
 

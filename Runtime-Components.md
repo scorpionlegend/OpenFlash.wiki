@@ -26,7 +26,7 @@ No component is currently able to play Flash content.
 | SWF engine | `openflash-swf` | SWF container, tags, assets, validation | [[SWF Engine]] | **In progress** |
 | Graphics engine | `openflash-gfx` | Shapes, bitmaps, text, gradients, masks | [[Graphics Engine]] | Planned |
 | Timeline engine | `openflash-timeline` | Frames, clips, sprites, playback events | [[Timeline Engine]] | Planned |
-| AVM1 | `openflash-avm1` | ActionScript 1/2 execution | [[ActionScript Virtual Machines]] | Planned |
+| AVM1 | `openflash-avm1` | ActionScript 1/2 execution | [[ActionScript Virtual Machines]] | **In progress** |
 | AVM2 | `openflash-avm2` | ActionScript 3 execution and memory | [[ActionScript Virtual Machines]] | Planned |
 | Audio engine | `openflash-audio` | Flash audio decoding, mixing, playback | [[Audio and Video]] | Planned |
 | Video engine | `openflash-video` | FLV support, video decoding, A/V sync | [[Audio and Video]] | Planned |
@@ -49,6 +49,8 @@ No component is currently able to play Flash content.
   decompression with resource limits, typed tags, nested sprites and the
   character dictionary. Deeper tag records are still being implemented.
 - `openflash-timeline`: a validated `FrameRate` type.
+- `openflash-avm1`: AVM1 action decoding and a bounded interpreter for the
+  computational action subset.
 - `openflash-runtime`: a `run()` entry point that reports "not implemented",
   plus a `ScriptRouter` that routes SWF scripts to the AVM1/AVM2 stubs.
 - CI running format, clippy, build and tests.
