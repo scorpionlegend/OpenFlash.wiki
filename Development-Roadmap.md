@@ -182,7 +182,7 @@ repository when a meaningful, tested subset is ready.
 - [x] Define the typed tag model
 - [x] Parse definition tags (shapes, bitmaps, sounds, fonts, video) - typed metadata, with complex records kept as spans
 - [x] Parse control tags (place/remove, show frame, labels)
-- [ ] Route action tags to the VM interface - action tags are typed with bytecode spans, but no VM hand-off yet
+- [x] Route action tags to the VM interface - action tags dispatch through `openflash_core::ScriptRunner`; AVM implementations come in later phases
 - [ ] Build the character dictionary and asset extraction - the dictionary exists, engine hand-off is pending
 - [x] Add validation with offset-aware errors
 - [x] Add fuzz targets

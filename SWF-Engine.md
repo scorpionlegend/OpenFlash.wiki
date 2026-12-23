@@ -57,9 +57,11 @@ Legend: ✅ done · 🟡 partial · ⬜ not done
 - ✅ Control tags: `PlaceObject`, `PlaceObject2`, `PlaceObject3`,
   `RemoveObject`, `RemoveObject2`, show frame, background color and frame
   labels.
-- 🟡 Action tags: `DoAction`, `DoInitAction`, `DoABC`, `DoABC2`,
-  `SymbolClass` and `ExportAssets` are typed and expose bytecode spans. The
-  hand-off to `openflash-avm1`/`openflash-avm2` is not wired yet.
+- ✅ Action tags: `DoAction`, `DoInitAction`, `DoABC`, `DoABC2`,
+  `SymbolClass` and `ExportAssets` are typed and expose bytecode spans.
+  `Movie::run_actions` dispatches them through
+  `openflash_core::ScriptRunner`; the AVM crates implement that interface
+  when they gain execution.
 - ✅ Unknown tags: preserved in full, skipped according to the SWF
   specification and never treated as fatal by default.
 
